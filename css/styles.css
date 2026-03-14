@@ -1,0 +1,213 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+}
+
+.game-container {
+  width: 500px;
+  max-width: 95vw;
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.target-sum {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: #b8b8ff;
+}
+
+.target-sum span {
+  font-weight: bold;
+  color: #ffd700;
+  font-size: 1.3rem;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 24px;
+  gap: 12px;
+}
+
+.score-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 14px 10px;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.score-card.player {
+  border-color: rgba(99, 179, 237, 0.4);
+}
+
+.score-card.computer {
+  border-color: rgba(237, 100, 166, 0.4);
+}
+
+.score-card h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+
+.score-card.player h2 {
+  color: #63b3ed;
+}
+
+.score-card.computer h2 {
+  color: #ed64a6;
+}
+
+.score-value {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.missing-hint {
+  font-size: 0.85rem;
+  color: #a0a0cc;
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 0 20px;
+}
+
+.card {
+  aspect-ratio: 1;
+  font-size: 1.6rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  background: linear-gradient(145deg, #4a47a3, #3b3795);
+  color: #fff;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.3s, background 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 8px 25px rgba(74, 71, 163, 0.5);
+  background: linear-gradient(145deg, #5c58c4, #4a47a3);
+}
+
+.card:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.card:disabled {
+  cursor: default;
+  transform: none;
+}
+
+.card.player-picked {
+  background: linear-gradient(145deg, #2b6cb0, #2c5282);
+  opacity: 0.7;
+  box-shadow: 0 0 12px rgba(99, 179, 237, 0.3);
+}
+
+.card.computer-picked {
+  background: linear-gradient(145deg, #9b2c5e, #822757);
+  opacity: 0.7;
+  box-shadow: 0 0 12px rgba(237, 100, 166, 0.3);
+}
+
+.card.player-picked::after,
+.card.computer-picked::after {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+
+.card.player-picked::after {
+  content: 'You';
+}
+
+.card.computer-picked::after {
+  content: 'CPU';
+}
+
+.status-message {
+  font-size: 1.1rem;
+  min-height: 2em;
+  margin-bottom: 16px;
+  color: #d0d0ff;
+  transition: color 0.3s;
+}
+
+.status-message.win {
+  color: #68d391;
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+.status-message.lose {
+  color: #fc8181;
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+.status-message.draw {
+  color: #ffd700;
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+.play-again-btn {
+  display: none;
+  margin: 0 auto;
+  padding: 12px 36px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ffd700, #f6ad55);
+  color: #1a1a2e;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+.play-again-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+}
+
+.play-again-btn.visible {
+  display: inline-block;
+}

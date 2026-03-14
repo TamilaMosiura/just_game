@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="author" content="Tamila Mosiura">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sum Race</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="game-container">
+    <h1>Sum Race</h1>
+    <p class="target-sum">Target: <span id="target-sum">0</span></p>
+
+    <div class="scoreboard">
+      <div class="score-card player">
+        <h2>You</h2>
+        <div class="score-value" id="player-score">0</div>
+      </div>
+      <div class="score-card computer">
+        <h2>Computer</h2>
+        <div class="score-value" id="computer-score">0</div>
+      </div>
+    </div>
+
+    <p id="missing-hint" class="missing-hint"></p>
+
+    <div class="card-grid" id="card-grid"></div>
+
+    <p id="status-message" class="status-message">Your turn — pick a card!</p>
+
+    <button id="play-again-btn" class="play-again-btn">Play Again</button>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
